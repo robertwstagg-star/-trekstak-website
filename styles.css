@@ -191,14 +191,116 @@ main { display: block; }
   object-fit: contain;
 }
 
-/* Hero phones */
-.hero-phones {
+/* App screens carousel */
+.showcase {
+  --slide-w: clamp(10.5rem, 46vw, 13.6rem);
+  --slide-gap: clamp(1.1rem, 3vw, 2rem);
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 0 0 clamp(1.5rem, 4vw, 2.5rem);
+}
+.carousel {
+  position: relative;
+}
+.car-track {
+  display: flex;
+  gap: var(--slide-gap);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  /* room for the phone shadows, which the scroll box would otherwise clip */
+  padding: 1.5rem calc(50% - var(--slide-w) / 2) 4.5rem;
+  outline: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+}
+.car-track::-webkit-scrollbar { display: none; }
+.car-track:focus-visible .car-slide.is-active .phone {
+  outline: 2px solid var(--orange);
+  outline-offset: 6px;
+}
+.car-slide {
+  flex: none;
+  width: var(--slide-w);
+  margin: 0;
+  scroll-snap-align: center;
+  text-align: center;
+}
+.car-slide .phone {
+  width: 100%;
+  transition: opacity 0.35s ease;
+  opacity: 0.72;
+}
+.car-slide.is-active .phone { opacity: 1; }
+.car-slide figcaption {
+  margin-top: 1.1rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--soft);
+  transition: color 0.35s ease;
+}
+.car-slide.is-active figcaption { color: #fff; }
+
+.car-btn {
+  position: absolute;
+  top: calc(1.5rem + var(--slide-w) * 1024 / 471 / 2);
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 2.9rem;
+  height: 2.9rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 50%;
+  background: rgba(11, 20, 36, 0.78);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+.car-btn:hover { background: var(--orange); border-color: var(--orange); }
+.car-btn:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+.car-btn svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.car-prev { left: clamp(0.5rem, 3vw, 2.5rem); }
+.car-next { right: clamp(0.5rem, 3vw, 2.5rem); }
+@media (max-width: 599px) {
+  .car-btn { display: none; }
+}
+
+.car-dots {
   display: flex;
   justify-content: center;
-  align-items: flex-start;
-  gap: clamp(1rem, 4vw, 2.25rem);
-  margin-top: clamp(2.5rem, 6vw, 4rem);
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: -2.5rem;
+  padding: 0 var(--pad);
 }
+.car-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  cursor: pointer;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+.car-dot[aria-selected="true"] {
+  width: 1.5rem;
+  background: var(--orange);
+}
+.car-dot:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
 /* Device frame: titanium bezel, side buttons, glass glare */
 .phone {
   --bezel: clamp(0.4rem, 1.1vw, 0.6rem);
@@ -263,18 +365,6 @@ main { display: block; }
   background:
     linear-gradient(115deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 22%, transparent 40%);
 }
-.phone-label {
-  color: var(--soft);
-  font-size: 0.82rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  text-align: center;
-  padding: 0 1rem;
-}
-.phone-hero {
-  width: clamp(9rem, 28vw, 13.6rem);
-}
-
 /* Section heads */
 .section-head {
   max-width: 40rem;

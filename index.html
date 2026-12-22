@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
   <div class="bg" aria-hidden="true">
@@ -56,19 +56,96 @@
       </div>
 
       <p class="hero-note">Now on iOS and Android, just in time for your winter holiday.</p>
+    </section>
 
-      <div class="hero-phones">
-        <div class="phone phone-hero">
-          <div class="phone-screen">
-            <img src="assets/app-home.jpg?v=2" alt="TrekStak home screen showing the day's plan for Lisbon" width="471" height="1024" />
-          </div>
+    <!-- APP SCREENS CAROUSEL -->
+    <section class="showcase" aria-roledescription="carousel" aria-label="TrekStak app screens">
+      <div class="carousel">
+        <button type="button" class="car-btn car-prev" aria-label="Previous screen">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
+
+        <div class="car-track" id="car-track" tabindex="0" aria-live="polite">
+          <figure class="car-slide" aria-roledescription="slide" aria-label="1 of 12">
+            <div class="phone"><div class="phone-screen">
+              <img src="assets/carousel/01-home.jpg" alt="TrekStak home screen with today's plan in Vancouver" width="471" height="1024" />
+            </div></div>
+            <figcaption>Home</figcaption>
+          </figure>
+          <figure class="car-slide" aria-roledescription="slide" aria-label="2 of 12">
+            <div class="phone"><div class="phone-screen">
+              <img src="assets/carousel/02-explore.jpg" alt="City guide grid with tours, dining, nightlife, and family activities" width="471" height="1024" loading="lazy" />
+            </div></div>
+            <figcaption>City Guide</figcaption>
+          </figure>
+          <figure class="car-slide" aria-roledescription="slide" aria-label="3 of 12">
+            <div class="phone"><div class="phone-screen">
+              <img src="assets/carousel/03-self-guided-walk.jpg" alt="Self-guided walk through downtown Vancouver with a route map" width="471" height="1024" loading="lazy" />
+            </div></div>
+            <figcaption>Self-Guided Tours</figcaption>
+          </figure>
+          <figure class="car-slide" aria-roledescription="slide" aria-label="4 of 12">
+            <div class="phone"><div class="phone-screen">
+              <img src="assets/carousel/04-nightlife.jpg" alt="Gastown pub crawl route with three stops" width="471" height="1024" loading="lazy" />
+            </div></div>
+            <figcaption>Nightlife Tours</figcaption>
+          </figure>
+          <figure class="car-slide" aria-roledescription="slide" aria-label="5 of 12">
+            <div class="phone"><div class="phone-screen">
+              <img src="assets/carousel/05-trip-builder.jpg" alt="Trip Builder checklist tracking planning progress" width="471" height="1024" loading="lazy" />
+            </div></div>
+            <figcaption>Trip Builder</figcaption>
+          </figure>
+          <figure class="car-slide" aria-roledescription="slide" aria-label="6 of 12">
+            <div class="phone"><div class="phone-screen">
+              <img src="assets/carousel/06-destination-guide.jpg" alt="Destination Guide for choosing a city, currency, and trip length" width="471" height="1024" loading="lazy" />
+            </div></div>
+            <figcaption>Destination Guide</figcaption>
+          </figure>
+          <figure class="car-slide" aria-roledescription="slide" aria-label="7 of 12">
+            <div class="phone"><div class="phone-screen">
+              <img src="assets/carousel/07-know-before-you-go.jpg" alt="Know Before You Go tips on money, entry, and common scams" width="471" height="1024" loading="lazy" />
+            </div></div>
+            <figcaption>Know Before You Go</figcaption>
+          </figure>
+          <figure class="car-slide" aria-roledescription="slide" aria-label="8 of 12">
+            <div class="phone"><div class="phone-screen">
+              <img src="assets/carousel/08-budget.jpg" alt="Trip budget with spending categories and currency conversion" width="471" height="1024" loading="lazy" />
+            </div></div>
+            <figcaption>Budget</figcaption>
+          </figure>
+          <figure class="car-slide" aria-roledescription="slide" aria-label="9 of 12">
+            <div class="phone"><div class="phone-screen">
+              <img src="assets/carousel/09-trek-fund.jpg" alt="Trek Fund savings goal with payday deposits" width="471" height="1024" loading="lazy" />
+            </div></div>
+            <figcaption>Trek Fund</figcaption>
+          </figure>
+          <figure class="car-slide" aria-roledescription="slide" aria-label="10 of 12">
+            <div class="phone"><div class="phone-screen">
+              <img src="assets/carousel/10-expense-tracker.jpg" alt="Expense Tracker listing trip purchases by category" width="471" height="1024" loading="lazy" />
+            </div></div>
+            <figcaption>Expense Tracker</figcaption>
+          </figure>
+          <figure class="car-slide" aria-roledescription="slide" aria-label="11 of 12">
+            <div class="phone"><div class="phone-screen">
+              <img src="assets/carousel/11-my-stak.jpg" alt="My Stak collection of saved places and activities" width="471" height="1024" loading="lazy" />
+            </div></div>
+            <figcaption>My Stak</figcaption>
+          </figure>
+          <figure class="car-slide" aria-roledescription="slide" aria-label="12 of 12">
+            <div class="phone"><div class="phone-screen">
+              <img src="assets/carousel/12-dashboard.jpg" alt="Travel Dashboard with budget breakdown and daily plan" width="471" height="1024" loading="lazy" />
+            </div></div>
+            <figcaption>Travel Dashboard</figcaption>
+          </figure>
         </div>
-        <div class="phone phone-hero">
-          <div class="phone-screen">
-            <img src="assets/app-walk.jpg?v=2" alt="TrekStak self-guided walk in Lisbon with a route map" width="471" height="1024" />
-          </div>
-        </div>
+
+        <button type="button" class="car-btn car-next" aria-label="Next screen">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+        </button>
       </div>
+
+      <div class="car-dots" id="car-dots" role="tablist" aria-label="Choose a screen"></div>
     </section>
 
     <!-- FEATURES -->
@@ -132,7 +209,7 @@
       <div class="spotlight-visual" aria-hidden="true">
         <div class="phone phone-single">
           <div class="phone-screen">
-            <span class="phone-label">Trip builder preview</span>
+            <img src="assets/carousel/05-trip-builder.jpg" alt="Trip Builder checklist tracking planning progress" width="471" height="1024" loading="lazy" />
           </div>
         </div>
       </div>
@@ -192,5 +269,7 @@
     </nav>
     <p class="foot-copy">&copy; 2026 TrekStak. All rights reserved.</p>
   </footer>
+
+  <script src="carousel.js?v=1" defer></script>
 </body>
 </html>
