@@ -7,7 +7,7 @@
   var prev = document.querySelector(".car-prev");
   var next = document.querySelector(".car-next");
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var pairMode = window.matchMedia("(min-width: 600px)");
+  var pairMode = { matches: true };
   var AUTO_MS = 3800;
   var current = 0;
   var timer = null;

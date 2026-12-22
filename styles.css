@@ -193,7 +193,8 @@ main { display: block; }
 
 /* App screens carousel */
 .showcase {
-  --slide-w: clamp(10.5rem, 46vw, 13.6rem);
+  /* two phones always fit side by side, even on small screens */
+  --slide-w: clamp(8.5rem, calc((100vw - 4rem) / 2), 13.6rem);
   --slide-gap: clamp(1.1rem, 3vw, 2rem);
   max-width: 80rem;
   margin: 0 auto;
@@ -216,11 +217,9 @@ main { display: block; }
   mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
 }
 .car-track::-webkit-scrollbar { display: none; }
-/* Wider screens: open with the first two phones centered as a pair */
-@media (min-width: 600px) {
-  .car-track {
-    padding-left: calc(50% - var(--slide-w) - var(--slide-gap) / 2);
-  }
+/* Open with the first two phones centered as a pair */
+.car-track {
+  padding-left: calc(50% - var(--slide-w) - var(--slide-gap) / 2);
 }
 .car-track:focus-visible .car-slide.is-active .phone {
   outline: 2px solid var(--orange);
