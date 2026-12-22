@@ -202,13 +202,22 @@ main { display: block; }
 .phone {
   position: relative;
   border-radius: 2rem;
-  border: 1px solid var(--line);
+  border: 5px solid #0a1120;
   background:
     linear-gradient(160deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.01));
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 30px 60px rgba(0, 0, 0, 0.5);
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
+}
+.phone img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
 }
 .phone-label {
   color: var(--soft);
