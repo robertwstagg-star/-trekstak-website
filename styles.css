@@ -195,8 +195,8 @@ main { display: block; }
 .hero-phones {
   display: flex;
   justify-content: center;
-  align-items: flex-end;
-  gap: 1rem;
+  align-items: flex-start;
+  gap: clamp(1rem, 4vw, 2.25rem);
   margin-top: clamp(2.5rem, 6vw, 4rem);
 }
 /* Device frame: titanium bezel, side buttons, glass glare */
@@ -271,14 +271,8 @@ main { display: block; }
   text-align: center;
   padding: 0 1rem;
 }
-.phone-back {
-  width: clamp(8.2rem, 25vw, 12.4rem);
-  transform: translateY(1.75rem) rotate(-5deg);
-  filter: brightness(0.82);
-}
-.phone-front {
+.phone-hero {
   width: clamp(9rem, 28vw, 13.6rem);
-  transform: rotate(3deg);
 }
 
 /* Section heads */
