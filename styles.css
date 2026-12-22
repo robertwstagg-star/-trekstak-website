@@ -216,6 +216,12 @@ main { display: block; }
   mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
 }
 .car-track::-webkit-scrollbar { display: none; }
+/* Wider screens: open with the first two phones centered as a pair */
+@media (min-width: 600px) {
+  .car-track {
+    padding-left: calc(50% - var(--slide-w) - var(--slide-gap) / 2);
+  }
+}
 .car-track:focus-visible .car-slide.is-active .phone {
   outline: 2px solid var(--orange);
   outline-offset: 6px;

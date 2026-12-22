@@ -7,6 +7,7 @@
   var prev = document.querySelector(".car-prev");
   var next = document.querySelector(".car-next");
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var pairMode = window.matchMedia("(min-width: 600px)");
   var AUTO_MS = 3800;
   var current = 0;
   var timer = null;
@@ -40,7 +41,8 @@
 
   function setActive(i) {
     current = i;
-    slides.forEach(function (s, k) { s.classList.toggle("is-active", k === i); });
+    var pair = i === 0 && pairMode.matches;
+    slides.forEach(function (s, k) { s.classList.toggle("is-active", k === i || (pair && k === 1)); });
     dots.forEach(function (d, k) {
       d.setAttribute("aria-selected", k === i ? "true" : "false");
       d.tabIndex = k === i ? 0 : -1;
@@ -48,6 +50,7 @@
   }
 
   function nearestIndex() {
+    if (pairMode.matches && track.scrollLeft < 2) return 0;
     var center = track.scrollLeft + track.clientWidth / 2;
     var best = 0;
     var bestDist = Infinity;
