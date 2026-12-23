@@ -7,7 +7,9 @@
   var prev = document.querySelector(".car-prev");
   var next = document.querySelector(".car-next");
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var pairMode = { matches: true };
+  // Desktop opens on five phones with the third one in the middle; smaller screens open on the first two.
+  var desktop = window.matchMedia("(min-width: 900px)");
+  function startIndex() { return desktop.matches ? 2 : 0; }
   var AUTO_MS = 3800;
   var current = 0;
   var timer = null;
@@ -41,7 +43,7 @@
 
   function setActive(i) {
     current = i;
-    var pair = i === 0 && pairMode.matches;
+    var pair = i === 0 && !desktop.matches;
     slides.forEach(function (s, k) { s.classList.toggle("is-active", k === i || (pair && k === 1)); });
     dots.forEach(function (d, k) {
       d.setAttribute("aria-selected", k === i ? "true" : "false");
@@ -50,7 +52,7 @@
   }
 
   function nearestIndex() {
-    if (pairMode.matches && track.scrollLeft < 2) return 0;
+    if (track.scrollLeft < 2) return startIndex();
     var center = track.scrollLeft + track.clientWidth / 2;
     var best = 0;
     var bestDist = Infinity;
@@ -72,12 +74,14 @@
     });
   }, { passive: true });
 
-  prev.addEventListener("click", function () { stopAuto(); goTo(current - 1); });
+  function goPrev() { goTo(current <= startIndex() ? slides.length - 1 : current - 1); }
+
+  prev.addEventListener("click", function () { stopAuto(); goPrev(); });
   next.addEventListener("click", function () { stopAuto(); goTo(current + 1); });
 
   track.addEventListener("keydown", function (e) {
     if (e.key === "ArrowRight") { e.preventDefault(); stopAuto(); goTo(current + 1); }
-    if (e.key === "ArrowLeft") { e.preventDefault(); stopAuto(); goTo(current - 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); stopAuto(); goPrev(); }
   });
 
   slides.forEach(function (s, k) {
@@ -115,7 +119,12 @@
     }, { threshold: 0.4 }).observe(showcase);
   }
 
-  setActive(0);
-  track.scrollLeft = offsetFor(0);
+  function resetToStart() {
+    setActive(startIndex());
+    track.scrollLeft = 0;
+  }
+  if (desktop.addEventListener) desktop.addEventListener("change", resetToStart);
+
+  resetToStart();
   startAuto();
 })();
