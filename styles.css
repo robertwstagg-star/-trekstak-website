@@ -312,6 +312,8 @@ main { display: block; }
   border-color: rgba(254, 130, 0, 0.55);
   color: #fff;
 }
+/* Chapter timestamps hidden for now: delete this line to show them again */
+.tut-chapters time { display: none; }
 .tut-chapters time {
   flex: none;
   min-width: 2.4rem;
