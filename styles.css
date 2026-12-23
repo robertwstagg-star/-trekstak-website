@@ -201,6 +201,131 @@ main { display: block; }
   text-align: center;
 }
 
+/* Trip Builder tutorial */
+.tutorial {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 5vw, 3rem) var(--pad) clamp(2.5rem, 6vw, 4rem);
+  display: grid;
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+  align-items: center;
+}
+.tut-media { display: flex; justify-content: center; }
+.tut-video {
+  position: relative;
+  width: min(19rem, 78vw);
+  aspect-ratio: 720 / 1408;
+  border-radius: 1.6rem;
+  overflow: hidden;
+  background: #f2f2f2;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 40px 70px -10px rgba(0, 0, 0, 0.65),
+    0 18px 30px -12px rgba(254, 130, 0, 0.14);
+}
+.tut-video video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.tut-play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  color: #fff;
+  background: linear-gradient(180deg, rgba(11, 20, 36, 0.05) 0%, rgba(11, 20, 36, 0.45) 55%, rgba(11, 20, 36, 0.8) 100%);
+  transition: opacity 0.25s ease;
+}
+.tut-play[hidden] { display: none !important; }
+.tut-play-icon {
+  width: 4.4rem;
+  height: 4.4rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--orange);
+  box-shadow: 0 12px 30px -6px rgba(254, 130, 0, 0.6);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.tut-play-icon svg { width: 1.8rem; height: 1.8rem; fill: #fff; margin-left: 0.2rem; }
+.tut-play:hover .tut-play-icon,
+.tut-play:focus-visible .tut-play-icon { transform: scale(1.06); background: var(--orange-deep); }
+.tut-play:focus-visible { outline: 2px solid var(--orange); outline-offset: -4px; }
+.tut-play-label {
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  background: rgba(11, 20, 36, 0.82);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.88rem;
+  letter-spacing: 0.01em;
+}
+
+.tut-copy { text-align: center; }
+.tut-copy h2 {
+  font-size: clamp(1.7rem, 4.5vw, 2.4rem);
+  line-height: 1.1;
+  font-weight: 800;
+  margin-bottom: 0.8rem;
+}
+.tut-sub {
+  margin: 0 auto 1.5rem;
+  max-width: 30rem;
+  color: var(--muted);
+}
+.tut-chapters {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+  text-align: left;
+}
+.tut-chapters button {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--muted);
+  font: 500 0.92rem/1.25 var(--font-body);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+.tut-chapters button:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+.tut-chapters button:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+.tut-chapters button.is-current {
+  background: rgba(254, 130, 0, 0.14);
+  border-color: rgba(254, 130, 0, 0.55);
+  color: #fff;
+}
+.tut-chapters time {
+  flex: none;
+  min-width: 2.4rem;
+  color: var(--orange);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 860px) {
+  .tutorial { grid-template-columns: auto minmax(0, 1fr); }
+  .tut-copy { text-align: left; }
+  .tut-sub { margin-left: 0; }
+}
+
 /* App screens carousel */
 .showcase {
   /* two phones always fit side by side, even on small screens */
