@@ -191,6 +191,16 @@ main { display: block; }
   object-fit: contain;
 }
 
+[hidden] { display: none !important; }
+
+/* Store badges under the carousel */
+.get-app {
+  max-width: 54rem;
+  margin: 0 auto;
+  padding: 0 var(--pad) clamp(2.5rem, 7vw, 4.5rem);
+  text-align: center;
+}
+
 /* App screens carousel */
 .showcase {
   /* two phones always fit side by side, even on small screens */

@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body>
   <div class="bg" aria-hidden="true">
@@ -29,9 +29,6 @@
       <span>TrekStak</span>
     </a>
     <nav class="top-nav">
-      <a href="#features">Features</a>
-      <a href="#trips">Trips</a>
-      <a href="#cities">Cities</a>
       <a class="top-cta" href="#download">Get the app</a>
     </nav>
   </header>
@@ -45,17 +42,6 @@
         Your whole trip in one app: self-guided tours, hand-picked restaurants, pub crawls,
         family activities, and an all-in-one trip builder to plan, build, and run it with friends.
       </p>
-
-      <div class="store-badges">
-        <a class="btn-store" href="https://apps.apple.com/app/trekstak/id6758947030" rel="noopener noreferrer">
-          <img class="store-badge" src="apple-badge-black.png" width="158" height="54" alt="Download on the App Store" />
-        </a>
-        <a class="btn-store" href="https://play.google.com/store/apps/details?id=com.trekstak.myapp&hl=en" rel="noopener noreferrer">
-          <img class="store-badge" src="google-play-badge.png" width="190" height="54" alt="Get it on Google Play" />
-        </a>
-      </div>
-
-      <p class="hero-note">Now on iOS and Android, just in time for your winter holiday.</p>
     </section>
 
     <!-- APP SCREENS CAROUSEL -->
@@ -154,6 +140,22 @@
       <div class="car-dots" id="car-dots" role="tablist" aria-label="Choose a screen"></div>
     </section>
 
+    <!-- GET THE APP (badges sit below the screens) -->
+    <section class="get-app" id="download">
+      <div class="store-badges">
+        <a class="btn-store" href="https://apps.apple.com/app/trekstak/id6758947030" rel="noopener noreferrer">
+          <img class="store-badge" src="apple-badge-black.png" width="158" height="54" alt="Download on the App Store" />
+        </a>
+        <a class="btn-store" href="https://play.google.com/store/apps/details?id=com.trekstak.myapp&hl=en" rel="noopener noreferrer">
+          <img class="store-badge" src="google-play-badge.png" width="190" height="54" alt="Get it on Google Play" />
+        </a>
+      </div>
+
+      <p class="hero-note">Now on iOS and Android, just in time for your winter holiday.</p>
+    </section>
+
+    <!-- HIDDEN FOR NOW: remove the hidden attribute to bring these sections back -->
+    <div hidden>
     <!-- FEATURES -->
     <section class="section" id="features">
       <div class="section-head">
@@ -238,7 +240,7 @@
     </section>
 
     <!-- DOWNLOAD CTA -->
-    <section class="section download" id="download">
+    <section class="section download" id="download-full">
       <div class="download-card">
         <h2>Just Tap, Stak, and Go!</h2>
         <p>Download TrekStak and start your next trip in minutes.</p>
@@ -261,6 +263,7 @@
         </a>
       </div>
     </section>
+    </div>
   </main>
 
   <footer class="foot">
