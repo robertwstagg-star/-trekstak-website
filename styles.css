@@ -205,10 +205,8 @@ main { display: block; }
 .tutorial {
   max-width: 60rem;
   margin: 0 auto;
-  padding: clamp(1.5rem, 5vw, 3rem) var(--pad) clamp(2.5rem, 6vw, 4rem);
-  display: grid;
-  gap: clamp(1.75rem, 4vw, 3.5rem);
-  align-items: center;
+  padding: clamp(1.5rem, 5vw, 3rem) var(--pad) clamp(1.75rem, 4vw, 2.5rem);
+  text-align: center;
 }
 .tut-media { display: flex; justify-content: center; }
 .tut-video {
@@ -277,55 +275,9 @@ main { display: block; }
   margin-bottom: 0.8rem;
 }
 .tut-sub {
-  margin: 0 auto 1.5rem;
-  max-width: 30rem;
+  margin: 0 auto clamp(1.75rem, 4vw, 2.5rem);
+  max-width: 32rem;
   color: var(--muted);
-}
-.tut-chapters {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.45rem;
-  text-align: left;
-}
-.tut-chapters button {
-  width: 100%;
-  display: flex;
-  align-items: baseline;
-  gap: 0.65rem;
-  padding: 0.6rem 0.8rem;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 0.75rem;
-  background: rgba(255, 255, 255, 0.04);
-  color: var(--muted);
-  font: 500 0.92rem/1.25 var(--font-body);
-  text-align: left;
-  cursor: pointer;
-  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
-}
-.tut-chapters button:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
-.tut-chapters button:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
-.tut-chapters button.is-current {
-  background: rgba(254, 130, 0, 0.14);
-  border-color: rgba(254, 130, 0, 0.55);
-  color: #fff;
-}
-/* Chapter timestamps hidden for now: delete this line to show them again */
-.tut-chapters time { display: none; }
-.tut-chapters time {
-  flex: none;
-  min-width: 2.4rem;
-  color: var(--orange);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
-@media (min-width: 860px) {
-  .tutorial { grid-template-columns: auto minmax(0, 1fr); }
-  .tut-copy { text-align: left; }
-  .tut-sub { margin-left: 0; }
 }
 
 /* App screens carousel */

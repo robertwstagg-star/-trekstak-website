@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=18" />
+  <link rel="stylesheet" href="styles.css?v=19" />
 </head>
 <body>
   <div class="bg" aria-hidden="true">
@@ -140,6 +140,11 @@
 
     <!-- TRIP BUILDER TUTORIAL -->
     <section class="tutorial" aria-labelledby="tut-title">
+      <div class="tut-copy">
+        <h2 id="tut-title">See a trip come together</h2>
+        <p class="tut-sub">Follow a London trip from the first cost estimate to a packed bag in under three minutes.</p>
+      </div>
+
       <div class="tut-media">
         <div class="tut-video">
           <video id="tut-video" preload="none" playsinline poster="assets/video/trip-builder-poster.jpg" width="720" height="1408">
@@ -152,26 +157,6 @@
             <span class="tut-play-label">Watch the tutorial &middot; 2:30</span>
           </button>
         </div>
-      </div>
-
-      <div class="tut-copy">
-        <p class="eyebrow">Trip Builder tutorial</p>
-        <h2 id="tut-title">See a trip come together</h2>
-        <p class="tut-sub">Follow a London trip from the first cost estimate to a packed bag in under three minutes. Tap any step to jump straight there.</p>
-
-        <ol class="tut-chapters" id="tut-chapters">
-          <li><button type="button" data-t="0"><time>0:00</time>Your trip checklist</button></li>
-          <li><button type="button" data-t="23"><time>0:23</time>Destination Guide</button></li>
-          <li><button type="button" data-t="40"><time>0:40</time>Smart Day Planner</button></li>
-          <li><button type="button" data-t="54"><time>0:54</time>Know Before You Go</button></li>
-          <li><button type="button" data-t="61"><time>1:01</time>Trek Fund</button></li>
-          <li><button type="button" data-t="73"><time>1:13</time>Budget</button></li>
-          <li><button type="button" data-t="83"><time>1:23</time>Expense Tracker</button></li>
-          <li><button type="button" data-t="96"><time>1:36</time>Mail Box</button></li>
-          <li><button type="button" data-t="108"><time>1:48</time>SmartPack</button></li>
-          <li><button type="button" data-t="120"><time>2:00</time>Travel Dashboard</button></li>
-          <li><button type="button" data-t="132"><time>2:12</time>Ready, set, go</button></li>
-        </ol>
       </div>
     </section>
 
@@ -315,6 +300,6 @@
   </footer>
 
   <script src="carousel.js?v=5" defer></script>
-  <script src="tutorial.js?v=1" defer></script>
+  <script src="tutorial.js?v=2" defer></script>
 </body>
 </html>
