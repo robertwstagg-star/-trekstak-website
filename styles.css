@@ -221,6 +221,7 @@ main { display: block; }
     0 40px 70px -10px rgba(0, 0, 0, 0.65),
     0 18px 30px -12px rgba(254, 130, 0, 0.14);
 }
+.tut-video-walk { aspect-ratio: 720 / 1464; }
 .tut-video video {
   display: block;
   width: 100%;

@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20" />
+  <link rel="stylesheet" href="styles.css?v=21" />
 </head>
 <body>
   <div class="bg" aria-hidden="true">
@@ -136,6 +136,28 @@
       </div>
 
       <div class="car-dots" id="car-dots" role="tablist" aria-label="Choose a screen"></div>
+    </section>
+
+    <!-- SELF-GUIDED WALK VIDEO -->
+    <section class="tutorial" aria-labelledby="walk-title">
+      <div class="tut-copy">
+        <h2 id="walk-title">See a self-guided tour</h2>
+        <p class="tut-sub">Follow a London walk from the tour overview to the map, then on to walking directions.</p>
+      </div>
+
+      <div class="tut-media">
+        <div class="tut-video tut-video-walk">
+          <video id="walk-video" preload="none" playsinline poster="assets/video/self-guided-walk-poster.jpg" width="720" height="1464">
+            <source src="assets/video/self-guided-walk.mp4" type="video/mp4" />
+          </video>
+          <button type="button" class="tut-play" id="walk-play" aria-label="Play the self-guided tour video">
+            <span class="tut-play-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" /></svg>
+            </span>
+            <span class="tut-play-label">Watch the video</span>
+          </button>
+        </div>
+      </div>
     </section>
 
     <!-- TRIP BUILDER TUTORIAL -->
@@ -300,6 +322,6 @@
   </footer>
 
   <script src="carousel.js?v=5" defer></script>
-  <script src="tutorial.js?v=2" defer></script>
+  <script src="tutorial.js?v=3" defer></script>
 </body>
 </html>

@@ -1,20 +1,27 @@
 (function () {
-  var video = document.getElementById("tut-video");
-  var play = document.getElementById("tut-play");
-  if (!video || !play) return;
+  var videos = Array.prototype.slice.call(document.querySelectorAll(".tut-video video"));
+  if (!videos.length) return;
 
-  function start() {
-    play.hidden = true;
-    video.controls = true;
-    var p = video.play();
-    if (p && p.catch) p.catch(function () {});
-  }
+  videos.forEach(function (video) {
+    var play = video.parentElement.querySelector(".tut-play");
+    if (!play) return;
 
-  play.addEventListener("click", start);
+    function start() {
+      play.hidden = true;
+      video.controls = true;
+      videos.forEach(function (other) {
+        if (other !== video && !other.paused) other.pause();
+      });
+      var p = video.play();
+      if (p && p.catch) p.catch(function () {});
+    }
 
-  video.addEventListener("ended", function () {
-    video.controls = false;
-    video.currentTime = 0;
-    play.hidden = false;
+    play.addEventListener("click", start);
+
+    video.addEventListener("ended", function () {
+      video.controls = false;
+      video.currentTime = 0;
+      play.hidden = false;
+    });
   });
 })();
