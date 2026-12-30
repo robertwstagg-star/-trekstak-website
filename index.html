@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=24" />
+  <link rel="stylesheet" href="styles.css?v=25" />
 </head>
 <body>
   <div class="bg" aria-hidden="true">
@@ -138,6 +138,20 @@
       <div class="car-dots" id="car-dots" role="tablist" aria-label="Choose a screen"></div>
     </section>
 
+    <!-- GET THE APP (badges sit below the screenshots) -->
+    <section class="get-app" id="download">
+      <div class="store-badges">
+        <a class="btn-store" href="https://apps.apple.com/app/trekstak/id6758947030" rel="noopener noreferrer">
+          <img class="store-badge" src="apple-badge-black.png" width="158" height="54" alt="Download on the App Store" />
+        </a>
+        <a class="btn-store" href="https://play.google.com/store/apps/details?id=com.trekstak.myapp&hl=en" rel="noopener noreferrer">
+          <img class="store-badge" src="google-play-badge.png" width="190" height="54" alt="Get it on Google Play" />
+        </a>
+      </div>
+
+      <p class="hero-note">Now on iOS and Android, just in time for your winter holiday.</p>
+    </section>
+
     <!-- SELF-GUIDED WALK VIDEO -->
     <section class="tutorial" aria-labelledby="walk-title">
       <div class="tut-copy">
@@ -159,8 +173,8 @@
       </div>
     </section>
 
-    <!-- TRIP BUILDER TUTORIAL -->
-    <section class="tutorial" aria-labelledby="tut-title">
+    <!-- TRIP BUILDER TUTORIAL: hidden for now. Remove the hidden attribute to bring it back. -->
+    <section class="tutorial" aria-labelledby="tut-title" hidden>
       <div class="tut-copy">
         <h2 id="tut-title">Build your trip from start to finish with the Trip Builder feature.</h2>
       </div>
@@ -178,20 +192,6 @@
           </button>
         </div>
       </div>
-    </section>
-
-    <!-- GET THE APP (badges sit below the screens) -->
-    <section class="get-app" id="download">
-      <div class="store-badges">
-        <a class="btn-store" href="https://apps.apple.com/app/trekstak/id6758947030" rel="noopener noreferrer">
-          <img class="store-badge" src="apple-badge-black.png" width="158" height="54" alt="Download on the App Store" />
-        </a>
-        <a class="btn-store" href="https://play.google.com/store/apps/details?id=com.trekstak.myapp&hl=en" rel="noopener noreferrer">
-          <img class="store-badge" src="google-play-badge.png" width="190" height="54" alt="Get it on Google Play" />
-        </a>
-      </div>
-
-      <p class="hero-note">Now on iOS and Android, just in time for your winter holiday.</p>
     </section>
 
     <!-- HIDDEN FOR NOW: remove the hidden attribute to bring these sections back -->
