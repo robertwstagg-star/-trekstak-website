@@ -147,9 +147,10 @@ main { display: block; }
 }
 .eyebrow {
   margin: 0 0 0.9rem;
-  font-size: clamp(1.05rem, 2.4vw, 1.35rem);
+  font-size: clamp(0.72rem, 3.15vw, 1.35rem);
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
   text-transform: uppercase;
   color: var(--orange);
 }
